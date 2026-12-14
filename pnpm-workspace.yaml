@@ -1,0 +1,17 @@
+# pnpm 11 起，node-linker 与构建脚本白名单等设置从 .npmrc / package.json 迁移至此
+nodeLinker: hoisted
+
+# store 放在项目同盘目录，避免跨盘时放弃硬链接、退化为整包复制（安装慢十几倍）；
+# 它在项目内，打包时由 forge.config.ts 的 packagerConfig.ignore 排除
+storeDir: .pnpm-store
+
+allowBuilds:
+    '@parcel/watcher': true
+    # 依赖包自带 prebuilds/win32-x64.node（NAPI），无需本地 gyp 编译
+    better-sqlite3: false
+    # 安装版打包器：install 脚本按架构挑选内置 7z 二进制
+    electron-winstaller: true
+    unrs-resolver: true
+    electron: true
+    macos-alias: true
+    fs-xattr: true
